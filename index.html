@@ -24,7 +24,7 @@
     <section class="intro">
       <div class="eyebrow"><span>PDF, sin complicaciones</span><i></i><span>Gratis y privado</span></div>
       <h1>Tu PDF, a tu manera<span class="title-period">.</span></h1>
-      <p>Organiza páginas, añade una nota y convierte tu documento a imágenes. Todo ocurre en tu navegador.</p>
+      <p>Organiza páginas, añade texto y marcas, inserta imágenes y convierte tu documento. Todo ocurre en tu navegador.</p>
     </section>
 
     <section id="dropZone" class="drop-zone" aria-label="Subir un PDF">
@@ -41,16 +41,33 @@
         <button id="changeFile" class="quiet-button" type="button">Cambiar archivo</button>
       </div>
       <div class="toolbar">
-        <div class="tool-group"><span class="tool-label">EDITAR</span>
+        <div class="tool-group"><span class="tool-label">PÁGINAS</span>
           <button id="rotatePage" class="tool-button" type="button" title="Girar página seleccionada"><span class="tool-icon">↻</span> Girar</button>
           <button id="moveUp" class="tool-button" type="button" title="Mover página hacia arriba"><span class="tool-icon">↑</span> Subir</button>
           <button id="moveDown" class="tool-button" type="button" title="Mover página hacia abajo"><span class="tool-icon">↓</span> Bajar</button>
           <button id="deletePage" class="tool-button danger" type="button" title="Eliminar página seleccionada"><span class="tool-icon">×</span> Quitar</button>
         </div>
-        <div class="tool-group note-tools"><label class="tool-label" for="noteText">AÑADIR TEXTO</label>
-          <input id="noteText" type="text" maxlength="120" placeholder="Escribe una nota…">
-          <button id="addNote" class="tool-button add-button" type="button">Añadir</button>
+      </div>
+      <div class="annotation-toolbar">
+        <div class="annotation-tools">
+          <span class="tool-label">MARCAR</span>
+          <button class="annot-tool active" data-tool="replace" type="button">Tapar / reemplazar</button>
+          <button class="annot-tool" data-tool="text" type="button">Texto</button>
+          <button class="annot-tool" data-tool="highlight" type="button">Resaltar</button>
+          <button class="annot-tool" data-tool="underline" type="button">Subrayar</button>
+          <button class="annot-tool" data-tool="rect" type="button">Rectángulo</button>
+          <button class="annot-tool" data-tool="ellipse" type="button">Círculo</button>
+          <button class="annot-tool" data-tool="arrow" type="button">Flecha</button>
+          <button id="chooseImage" class="annot-tool" type="button">Imagen</button>
+          <button id="undoMark" class="annot-tool undo-mark" type="button">Deshacer marca</button>
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" hidden>
         </div>
+        <div class="annotation-options">
+          <label>Texto <input id="overlayText" type="text" maxlength="160" placeholder="Escribe o reemplaza texto"></label>
+          <label>Tamaño <input id="textSize" type="number" min="6" max="72" value="14"></label>
+          <label>Color <input id="markColor" type="color" value="#245d45"></label>
+        </div>
+        <p class="annotation-help">Elige una herramienta y arrastra sobre la página. “Tapar / reemplazar” cubre el área con blanco y escribe encima. Son marcas visuales: el texto original del PDF no se reescribe internamente.</p>
       </div>
       <div class="editor-layout">
         <aside class="pages-panel"><div class="panel-heading"><strong>Páginas</strong><span id="pageCount">0</span></div><div id="pageList" class="page-list"></div></aside>
