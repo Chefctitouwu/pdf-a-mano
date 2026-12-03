@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Edita páginas de PDF y conviértelas a JPG o PNG directamente en tu navegador.">
+  <title>PDF a mano — Editor y convertidor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PDF a mano inicio"><span class="brand-mark">P</span><span>papel<span class="brand-dot">.</span></span></a>
+    <div class="top-note"><span class="secure-dot"></span> Tus archivos se quedan en este dispositivo</div>
+    <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">Hecho para la web <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span>PDF, sin complicaciones</span><i></i><span>Gratis y privado</span></div>
+      <h1>Tu PDF, a tu manera<span class="title-period">.</span></h1>
+      <p>Organiza páginas, añade una nota y convierte tu documento a imágenes. Todo ocurre en tu navegador.</p>
+    </section>
+
+    <section id="dropZone" class="drop-zone" aria-label="Subir un PDF">
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+      <div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 32V8m0 0-9 9m9-9 9 9M9 29v10h30V29"/></svg></div>
+      <h2>Suelta tu PDF aquí</h2>
+      <p>o <button id="chooseFile" class="text-button" type="button">elige un archivo</button> desde tu dispositivo</p>
+      <span class="file-hint">PDF · El tamaño depende de la memoria disponible en tu dispositivo</span>
+    </section>
+
+    <section id="workspace" class="workspace" hidden>
+      <div class="file-bar">
+        <div class="file-info"><span class="pdf-badge">PDF</span><div><strong id="fileName">documento.pdf</strong><small id="fileMeta">0 páginas</small></div></div>
+        <button id="changeFile" class="quiet-button" type="button">Cambiar archivo</button>
+      </div>
+      <div class="toolbar">
+        <div class="tool-group"><span class="tool-label">EDITAR</span>
+          <button id="rotatePage" class="tool-button" type="button" title="Girar página seleccionada"><span class="tool-icon">↻</span> Girar</button>
+          <button id="moveUp" class="tool-button" type="button" title="Mover página hacia arriba"><span class="tool-icon">↑</span> Subir</button>
+          <button id="moveDown" class="tool-button" type="button" title="Mover página hacia abajo"><span class="tool-icon">↓</span> Bajar</button>
+          <button id="deletePage" class="tool-button danger" type="button" title="Eliminar página seleccionada"><span class="tool-icon">×</span> Quitar</button>
+        </div>
+        <div class="tool-group note-tools"><label class="tool-label" for="noteText">AÑADIR TEXTO</label>
+          <input id="noteText" type="text" maxlength="120" placeholder="Escribe una nota…">
+          <button id="addNote" class="tool-button add-button" type="button">Añadir</button>
+        </div>
+      </div>
+      <div class="editor-layout">
+        <aside class="pages-panel"><div class="panel-heading"><strong>Páginas</strong><span id="pageCount">0</span></div><div id="pageList" class="page-list"></div></aside>
+        <section class="preview-panel"><div class="preview-heading"><span>VISTA PREVIA</span><span id="selectedLabel">Página 1</span></div><div id="preview" class="preview"><div class="preview-placeholder">Tu página aparecerá aquí</div></div></section>
+      </div>
+      <div class="export-bar">
+        <div class="export-copy"><span class="export-icon">↓</span><div><strong>Listo para guardar</strong><small>Exporta el PDF editado o convierte cada página.</small></div></div>
+        <div class="export-actions"><button id="downloadPdf" class="button-secondary" type="button">Descargar PDF</button><div class="convert-control"><label class="sr-only" for="imageFormat">Formato de imagen</label><select id="imageFormat"><option value="png">PNG</option><option value="jpeg">JPG</option></select><button id="convertImages" class="button-primary" type="button">Convertir páginas</button></div></div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span><span><strong>Privacidad por diseño.</strong> El archivo no se carga a un servidor. Al cerrar o actualizar esta página, se elimina de la memoria del navegador.</span></section>
+  </main>
+  <footer><span>papel. <span class="footer-dot">●</span> Una herramienta pequeña para tus documentos</span><span>Funciona mejor en una computadora o tableta</span></footer>
+</body>
+</html>
