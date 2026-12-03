@@ -20,6 +20,8 @@ Una página web estática en español para organizar páginas de PDF, añadir te
 - Usa **Resaltar**, **Subrayar**, **Rectángulo**, **Círculo** o **Flecha** y arrastra para marcarlos.
 - Elige **Imagen**, carga un PNG o JPG y arrastra para colocarla y definir su tamaño.
 - **Deshacer marca** quita la última marca de la página seleccionada.
+- Usa **− / +** para alejar o acercar la vista previa y **Ajustar** para volver a encajar la página.
+- Las marcas se previsualizan al instante mientras trabajas; arrastra las barras de desplazamiento para recorrer la página con zoom.
 - Pulsa **Descargar PDF** para guardar el documento editado.
 - Elige PNG o JPG y pulsa **Convertir páginas**. Cada página se descarga como una imagen independiente.
 

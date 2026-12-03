@@ -14,6 +14,7 @@ let selected = 0;
 let renderToken = 0;
 let activeTool = 'replace';
 let pendingImage = null;
+let zoomScale = 1;
 
 function say(message, error = false) {
   status.textContent = message;
@@ -219,7 +220,17 @@ function bindAnnotationLayer(layer, pageCanvas, viewport, scale) {
     const end = pdfPointFromEvent(event, layer, viewport);
     previewMark = createMarkFromGesture(activeTool, start, end);
     clear();
-    if (previewMark && activeTool !== 'image') drawAnnotation(ctx, viewport, previewMark, scale);
+    if (previewMark && activeTool === 'image') {
+      const coords = viewport.convertToViewportRectangle([previewMark.x, previewMark.y, previewMark.x + previewMark.w, previewMark.y + previewMark.h]);
+      ctx.save();
+      ctx.strokeStyle = $('markColor').value;
+      ctx.lineWidth = 2 * scale;
+      ctx.setLineDash([7 * scale, 5 * scale]);
+      ctx.strokeRect(Math.min(coords[0], coords[2]), Math.min(coords[1], coords[3]), Math.abs(coords[2] - coords[0]), Math.abs(coords[3] - coords[1]));
+      ctx.restore();
+    } else if (previewMark) {
+      drawAnnotation(ctx, viewport, previewMark, scale);
+    }
   });
   layer.addEventListener('pointerup', (event) => {
     if (!start) return;
@@ -257,33 +268,7 @@ async function renderAll() {
     card.addEventListener('click', () => { selected = i; renderAll(); });
     $('pageList').append(card);
   }
-  if (pages.length) {
-    $('selectedLabel').textContent = `Página ${selected + 1} de ${pages.length}`;
-    const { canvas, viewport } = await paintPage(pages[selected], 1.25);
-    if (token !== renderToken) return;
-    const preview = $('preview');
-    const stack = document.createElement('div');
-    stack.className = 'page-stack';
-    const fit = Math.min((preview.clientWidth - 32) / canvas.width, (preview.clientHeight - 32) / canvas.height, 1);
-    const cssWidth = Math.max(1, canvas.width * fit);
-    const cssHeight = Math.max(1, canvas.height * fit);
-    canvas.style.width = `${cssWidth}px`;
-    canvas.style.height = `${cssHeight}px`;
-    const layer = document.createElement('canvas');
-    layer.className = 'annotation-layer';
-    layer.width = canvas.width;
-    layer.height = canvas.height;
-    layer.style.width = `${cssWidth}px`;
-    layer.style.height = `${cssHeight}px`;
-    layer.setAttribute('aria-label', `Lienzo de edición, página ${selected + 1}`);
-    stack.style.width = `${cssWidth}px`;
-    stack.style.height = `${cssHeight}px`;
-    stack.append(canvas, layer);
-    preview.replaceChildren(stack);
-    bindAnnotationLayer(layer, canvas, viewport, 1.25);
-  } else {
-    $('preview').innerHTML = '<div class="preview-placeholder">No quedan páginas en el documento</div>';
-  }
+  await renderPreview(token);
   $('rotatePage').disabled = pages.length === 0;
   $('moveUp').disabled = selected === 0 || pages.length === 0;
   $('moveDown').disabled = selected >= pages.length - 1 || pages.length === 0;
@@ -291,7 +276,63 @@ async function renderAll() {
   $('undoMark').disabled = pages.length === 0 || pages[selected]?.annotations.length === 0;
   $('downloadPdf').disabled = pages.length === 0;
   $('convertImages').disabled = pages.length === 0;
+  $('zoomOut').disabled = pages.length === 0 || zoomScale <= 0.5;
+  $('zoomIn').disabled = pages.length === 0 || zoomScale >= 3;
+  $('fitPage').disabled = pages.length === 0 || zoomScale === 1;
 }
+
+async function renderPreview(token = renderToken) {
+  if (!pages.length) {
+    $('preview').innerHTML = '<div class="preview-placeholder">No quedan páginas en el documento</div>';
+    $('selectedLabel').textContent = 'Sin páginas';
+    $('zoomValue').textContent = `${Math.round(zoomScale * 100)}%`;
+    return;
+  }
+  $('selectedLabel').textContent = `Página ${selected + 1} de ${pages.length}`;
+  const renderScale = 1.25 * zoomScale;
+  const { canvas, viewport } = await paintPage(pages[selected], renderScale);
+  if (token !== renderToken) return;
+  const preview = $('preview');
+  const stack = document.createElement('div');
+  stack.className = 'page-stack';
+  const availableWidth = Math.max(1, preview.clientWidth - 40);
+  const availableHeight = Math.max(1, preview.clientHeight - 40);
+  const baseWidth = canvas.width / zoomScale;
+  const baseHeight = canvas.height / zoomScale;
+  const fit = Math.min(availableWidth / baseWidth, availableHeight / baseHeight, 1);
+  const cssWidth = Math.max(1, canvas.width * fit);
+  const cssHeight = Math.max(1, canvas.height * fit);
+  canvas.style.width = `${cssWidth}px`;
+  canvas.style.height = `${cssHeight}px`;
+  const layer = document.createElement('canvas');
+  layer.className = 'annotation-layer';
+  layer.width = canvas.width;
+  layer.height = canvas.height;
+  layer.style.width = `${cssWidth}px`;
+  layer.style.height = `${cssHeight}px`;
+  layer.setAttribute('aria-label', `Lienzo de edición, página ${selected + 1}`);
+  stack.style.width = `${cssWidth}px`;
+  stack.style.height = `${cssHeight}px`;
+  stack.append(canvas, layer);
+  preview.replaceChildren(stack);
+  $('zoomValue').textContent = `${Math.round(zoomScale * 100)}%`;
+  bindAnnotationLayer(layer, canvas, viewport, renderScale);
+}
+
+function changeZoom(next) {
+  zoomScale = Math.max(0.5, Math.min(3, Math.round(next * 100) / 100));
+  $('zoomOut').disabled = pages.length === 0 || zoomScale <= 0.5;
+  $('zoomIn').disabled = pages.length === 0 || zoomScale >= 3;
+  $('fitPage').disabled = pages.length === 0 || zoomScale === 1;
+  renderPreview(++renderToken);
+}
+
+$('zoomOut').addEventListener('click', () => changeZoom(zoomScale - 0.25));
+$('zoomIn').addEventListener('click', () => changeZoom(zoomScale + 0.25));
+$('fitPage').addEventListener('click', () => changeZoom(1));
+window.addEventListener('resize', () => {
+  if (pages.length) renderPreview(++renderToken);
+});
 
 $('chooseFile').addEventListener('click', () => fileInput.click());
 $('changeFile').addEventListener('click', () => fileInput.click());

@@ -67,11 +67,11 @@
           <label>Tamaño <input id="textSize" type="number" min="6" max="72" value="14"></label>
           <label>Color <input id="markColor" type="color" value="#245d45"></label>
         </div>
-        <p class="annotation-help">Elige una herramienta y arrastra sobre la página. “Tapar / reemplazar” cubre el área con blanco y escribe encima. Son marcas visuales: el texto original del PDF no se reescribe internamente.</p>
+        <p class="annotation-help">Elige una herramienta y arrastra sobre la página; las marcas aparecen en la vista previa al instante. “Tapar / reemplazar” cubre el área con blanco y escribe encima. Son marcas visuales: el texto original del PDF no se reescribe internamente.</p>
       </div>
       <div class="editor-layout">
         <aside class="pages-panel"><div class="panel-heading"><strong>Páginas</strong><span id="pageCount">0</span></div><div id="pageList" class="page-list"></div></aside>
-        <section class="preview-panel"><div class="preview-heading"><span>VISTA PREVIA</span><span id="selectedLabel">Página 1</span></div><div id="preview" class="preview"><div class="preview-placeholder">Tu página aparecerá aquí</div></div></section>
+        <section class="preview-panel"><div class="preview-heading"><span>VISTA EN TIEMPO REAL</span><div class="view-controls"><span id="selectedLabel">Página 1</span><button id="zoomOut" class="zoom-button" type="button" title="Alejar" aria-label="Alejar" disabled>−</button><output id="zoomValue">100%</output><button id="zoomIn" class="zoom-button" type="button" title="Acercar" aria-label="Acercar" disabled>+</button><button id="fitPage" class="fit-button" type="button" disabled>Ajustar</button></div></div><div id="preview" class="preview"><div class="preview-placeholder">Tu página aparecerá aquí</div></div></section>
       </div>
       <div class="export-bar">
         <div class="export-copy"><span class="export-icon">↓</span><div><strong>Listo para guardar</strong><small>Exporta el PDF editado o convierte cada página.</small></div></div>
